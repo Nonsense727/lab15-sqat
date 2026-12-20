@@ -77,4 +77,16 @@ class CalculatorTest {
     void divideZeroDividend() {
         assertEquals(0, calc.divide(0, 5));
     }
+
+    @Test
+    @DisplayName("percentOf: хоёр тооны хувь")
+    void percentOfBasic() {
+        assertEquals(25.0, calc.percentOf(50, 200));
+    }
+
+    @Test
+    @DisplayName("percentOf: хуваарь тэг үед 0 буцаана")
+    void percentOfZeroDivisorReturnsZero() {
+        assertEquals(0.0, calc.percentOf(10, 0));
+    }
 }
