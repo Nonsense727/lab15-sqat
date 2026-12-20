@@ -59,14 +59,22 @@ class CalculatorTest {
     }
 
     @Test
-    @DisplayName("divide: сөрөг тооны хуваалт")
-    void divideNegative() {
+    @DisplayName("divide: сөрөг тоог тэг рүү таслах хуваалт")
+    void divideNegativeTruncatesTowardZero() {
         assertEquals(-3, calc.divide(-7, 2));
     }
 
     @Test
     @DisplayName("divide: тэгээр хуваах нь онцгой тохиолдол үүсгэнэ")
     void divideByZeroThrows() {
-        assertThrows(IllegalArgumentException.class, () -> calc.divide(10, 0));
+        IllegalArgumentException ex = assertThrows(
+                IllegalArgumentException.class, () -> calc.divide(10, 0));
+        assertEquals("0-д хуваах боломжгүй", ex.getMessage());
+    }
+
+    @Test
+    @DisplayName("divide: тэг тоог хуваах")
+    void divideZeroDividend() {
+        assertEquals(0, calc.divide(0, 5));
     }
 }
