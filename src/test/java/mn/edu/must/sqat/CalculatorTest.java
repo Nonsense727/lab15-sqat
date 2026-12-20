@@ -89,4 +89,23 @@ class CalculatorTest {
     void percentOfZeroDivisorReturnsZero() {
         assertEquals(0.0, calc.percentOf(10, 0));
     }
+
+    @Test
+    @DisplayName("multiply: int халихад ArithmeticException")
+    void multiplyOverflowThrows() {
+        assertThrows(ArithmeticException.class, () -> calc.multiply(50000, 50000));
+        assertThrows(ArithmeticException.class, () -> calc.multiply(Integer.MIN_VALUE, -1));
+    }
+
+    @Test
+    @DisplayName("divide: MIN_VALUE / -1 халихад ArithmeticException")
+    void divideMinValueByMinusOneThrows() {
+        assertThrows(ArithmeticException.class, () -> calc.divide(Integer.MIN_VALUE, -1));
+    }
+
+    @Test
+    @DisplayName("percentOf: тэг тоог хуваах")
+    void percentOfZeroDividend() {
+        assertEquals(0.0, calc.percentOf(0, 5));
+    }
 }
