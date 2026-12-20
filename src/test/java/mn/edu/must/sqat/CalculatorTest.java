@@ -1,5 +1,6 @@
 package mn.edu.must.sqat;
 
+import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -88,5 +89,66 @@ class CalculatorTest {
     @DisplayName("percentOf: хуваарь тэг үед 0 буцаана")
     void percentOfZeroDivisorReturnsZero() {
         assertEquals(0.0, calc.percentOf(10, 0));
+    }
+
+    @Test
+    @DisplayName("multiply: int халихад ArithmeticException")
+    void multiplyOverflowThrows() {
+        assertAll(
+                () -> assertThrows(ArithmeticException.class, () -> calc.multiply(50000, 50000)),
+                () -> assertThrows(ArithmeticException.class, () -> calc.multiply(46341, 46341)),
+                () -> assertThrows(ArithmeticException.class, () -> calc.multiply(-46341, 46341)),
+                () -> assertThrows(
+                        ArithmeticException.class, () -> calc.multiply(Integer.MIN_VALUE, -1)));
+    }
+
+    @Test
+    @DisplayName("multiply: хилийн доторх утгууд халихгүй")
+    void multiplyBoundaryFits() {
+        assertAll(
+                () -> assertEquals(2147395600, calc.multiply(46340, 46340)),
+                () -> assertEquals(-2147395600, calc.multiply(-46340, 46340)),
+                () -> assertEquals(Integer.MIN_VALUE, calc.multiply(Integer.MIN_VALUE, 1)));
+    }
+
+    @Test
+    @DisplayName("divide: MIN_VALUE / -1 халихад ArithmeticException")
+    void divideMinValueByMinusOneThrows() {
+        ArithmeticException ex = assertThrows(
+                ArithmeticException.class, () -> calc.divide(Integer.MIN_VALUE, -1));
+        assertEquals("int халилт: Integer.MIN_VALUE / -1", ex.getMessage());
+    }
+
+    @Test
+    @DisplayName("divide: халилтын хөрш утгууд хэвийн ажиллана")
+    void divideNeighborsOfOverflowCase() {
+        assertAll(
+                () -> assertEquals(Integer.MIN_VALUE, calc.divide(Integer.MIN_VALUE, 1)),
+                () -> assertEquals(Integer.MAX_VALUE, calc.divide(Integer.MIN_VALUE + 1, -1)),
+                () -> assertEquals(-10, calc.divide(10, -1)));
+    }
+
+    @Test
+    @DisplayName("add: int халихад ArithmeticException")
+    void addOverflowThrows() {
+        assertThrows(ArithmeticException.class, () -> calc.add(Integer.MAX_VALUE, 1));
+    }
+
+    @Test
+    @DisplayName("subtract: int халихад ArithmeticException")
+    void subtractOverflowThrows() {
+        assertThrows(ArithmeticException.class, () -> calc.subtract(Integer.MIN_VALUE, 1));
+    }
+
+    @Test
+    @DisplayName("percentOf: 0-ийн хувь нь 0")
+    void percentOfZeroDividend() {
+        assertEquals(0.0, calc.percentOf(0, 5));
+    }
+
+    @Test
+    @DisplayName("percentOf: их утга double-д халихгүй")
+    void percentOfLargeValueNoOverflow() {
+        assertEquals(214748364700.0, calc.percentOf(Integer.MAX_VALUE, 1));
     }
 }
